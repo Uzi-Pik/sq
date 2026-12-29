@@ -92,7 +92,7 @@ textarea{min-height:96px;max-height:150px}
 .bubble .note{margin-top:9px;padding:8px 10px;background:#f7f4ff;border-radius:11px;font-size:13.5px;color:#5c5470}
 .bubble .tools{display:flex;gap:8px;margin-top:10px}
 .mini{border:1px solid var(--line);background:#fbfcff;color:var(--muted);border-radius:10px;font:inherit;font-size:12px;padding:5px 10px}
-.ctx .txtchip{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#eef0ff,#f7f2ff);border:1px solid #e2e4f8;color:#4f46e5;font-size:11px;font-weight:700;display:grid;place-items:center;text-align:center;line-height:1.1;flex:0 0 auto}
+.ctx .txtchip{height:34px;padding:0 9px;border-radius:10px;background:linear-gradient(135deg,#eef0ff,#f7f2ff);border:1px solid #e2e4f8;color:#4f46e5;font-size:11.5px;font-weight:700;display:grid;place-items:center;line-height:1;white-space:nowrap;flex:0 0 auto}
 .ctx{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:8px 10px;box-shadow:var(--sh);margin-bottom:12px;font-size:12.5px;color:var(--muted)}
 .ctx img{width:40px;height:40px;border-radius:9px;object-fit:cover}
 .composer{display:flex;gap:8px;align-items:flex-end;background:#fff;border-radius:18px;padding:6px;box-shadow:var(--sh)}
@@ -500,9 +500,10 @@ function viewAnswer(){
   return h;
 }
 function footAnswer(){
-  return '<div class="composer"><textarea id="draft" rows="1" maxlength="2000" placeholder="שאלת המשך על אותו צילום…">'+esc(S.draft)+'</textarea>'
+  var hasImg = S.images && S.images.length;
+  return '<div class="composer"><textarea id="draft" rows="1" maxlength="2000" placeholder="'+(hasImg?"שאלת המשך על אותו צילום…":"שאלת המשך…")+'">'+esc(S.draft)+'</textarea>'
     +'<button class="send" id="'+(S.busy?"bCancel":"bFollow")+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4L3 11l6 2.5L11.5 20 20 4z"/></svg></button></div>'
-    +'<div class="hint">אפשר לשאול "ולמה?", "תקצר", "מה הסעיף השני"</div>';
+    +'<div class="hint">'+(hasImg?'אפשר לשאול "ולמה?", "תקצר", "מה הסעיף השני"':'אפשר לשאול "ולמה?", "תקצר", "תנסח שוב יותר רשמי"')+'</div>';
 }
 function renderDrawer(){
   var el=$("dlist"); if(!el) return;
